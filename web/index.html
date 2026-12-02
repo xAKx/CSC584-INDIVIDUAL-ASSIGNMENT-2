@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A little space to introduce yourself. Create your personal student profile with Mintfolio.">
+    <title>A little space for you</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#profile-form">Skip to profile form</a>
+    <header class="site-header">
+        <a class="wordmark" href="index.html" aria-label="Personal Web Profile home">Personal Web Profile</a>
+        <nav class="nav-links" aria-label="Profile management">
+            <a href="ProfileServlet?action=list">Browse profiles</a>
+        </nav>
+    </header>
+    <main class="layout">
+        <section class="intro" aria-labelledby="welcome-title">
+            <h1 id="welcome-title">Hello,<br><em>you.</em></h1>
+            <p class="intro-copy">A name, a few favourites, a little personality. Every story starts somewhere. Let’s start with yours.</p>
+            <p class="intro-footnote">PERSONAL PROFILE <span aria-hidden="true">/</span> CSC584</p>
+        </section>
+        <section class="form-card" aria-labelledby="form-title">
+            <div class="form-heading"><span class="section-number">01 / ABOUT YOU</span><span class="small-flower" aria-hidden="true">✳</span></div>
+            <h2 id="form-title">Make yourself known.</h2>
+            <p class="form-description">Tell us a little about yourself. All fields are required.</p>
+            <form id="profile-form" method="POST" action="ProfileServlet" accept-charset="UTF-8">
+                <input type="hidden" name="action" value="insert">
+                <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="100" required></div>
+                <div class="field-row">
+                    <div class="field"><label for="studentID">Student ID</label><input id="studentID" name="studentID" type="text" inputmode="numeric" placeholder="e.g. 2026123456" maxlength="20" required></div>
+                    <div class="field"><label for="programme">Programme</label><input id="programme" name="programme" type="text" placeholder="e.g. CS230" maxlength="100" required></div>
+                </div>
+                <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="100" required></div>
+                <div class="field"><label for="hobbies">Your hobbies</label><input id="hobbies" name="hobbies" type="text" placeholder="Coding, gaming, photography…" maxlength="255" required></div>
+                <div class="field"><label for="introduction">Short self-introduction</label><textarea id="introduction" name="introduction" rows="4" placeholder="What makes you, you? Share a little bit of your story…" maxlength="500" aria-describedby="introduction-hint" required></textarea><p class="field-hint" id="introduction-hint">Up to 500 characters.</p></div>
+                <div class="form-actions"><p>A little introduction.<br>A profile that feels like you.</p><button type="submit">Create my profile <span aria-hidden="true">↗</span></button></div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
